@@ -1,0 +1,77 @@
+.page {
+  min-height: 100vh;
+  background: #faf7f3;
+  color: #231d17;
+  font-family: var(--font-source-serif), Georgia, 'Times New Roman', serif;
+}
+
+.shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 48px 20px 96px;
+}
+
+.head {
+  margin-bottom: 48px;
+}
+
+.kicker {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d7680;
+  margin: 0 0 12px;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.lede {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #5b5148;
+}
+
+.strip {
+  margin: 0 0 44px;
+}
+
+.stripTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.num {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8rem;
+  color: #0d7680;
+  margin-right: 10px;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.panels img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #231d17;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
