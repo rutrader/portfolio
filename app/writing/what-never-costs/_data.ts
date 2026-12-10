@@ -192,6 +192,48 @@ export const REMEDA: RemedaArm[] = [
   { name: 'do version (theirs)', value: '1.89 per run', pct: 76 },
 ];
 
+/** The December re-run on Sonnet 5.5. Per-run violation rate, rail against the worst arm. */
+export const RERUN: RemedaArm[] = [
+  { name: 'rule deleted', value: '13.5% per run', pct: 100 },
+  { name: 'don’t version', value: '5.5% per run', pct: 41 },
+  { name: 'do version', value: '10.1% per run', pct: 75 },
+];
+
+/** Share of stacked comments, with the rule deleted, that were one hard-wrapped paragraph. */
+export const SHAPES: RemedaArm[] = [
+  { name: 'Sonnet-5, Aug', value: '89% wrapped', pct: 89 },
+  { name: 'Sonnet 5.5, Dec', value: '8% wrapped', pct: 8 },
+];
+
+export interface Revision {
+  date: string;
+  headline: string;
+  /** What moved, and why. */
+  detail: string;
+}
+
+/** Every revision since publication, newest first. */
+export const REVISIONS: Revision[] = [
+  {
+    date: '2026-12-10',
+    headline: 'The zod test ran again on Sonnet 5.5, and the gap reversed.',
+    detail:
+      'The don’t version got 5.5% against 10.1% for the do version, a ratio of 0.54 where August had 3.4. 100 new runs, $17.91. The August figures stay as they were; the new run has its own section, and two answers under “What it can’t tell you” changed with it.',
+  },
+  {
+    date: '2026-12-10',
+    headline: 'The test setup was isolated.',
+    detail:
+      'The August runs loaded my own Claude Code instructions into every run. Every version got the same file, so the comparison was fair, but the December runs keep them out.',
+  },
+  {
+    date: '2026-12-10',
+    headline: 'A fifth way to print a clean zero turned up.',
+    detail:
+      'Installing TypeScript now gets version 7, and zod’s checker crashes on it. My first December run scored zero with a violation sitting in its diff. Pinning the version zod uses fixed it, and a crash now stops the run.',
+  },
+];
+
 export interface Limit {
   question: string;
   answer: string;
@@ -201,17 +243,17 @@ export const LIMITS: Limit[] = [
   {
     question: 'Is one rule enough?',
     answer:
-      'No, and the second one settled that. Two rules, two projects, one gap and one null. What survives is a result about the first rule, plus a reason the second behaved differently. What does not survive is any general claim that prohibitions get obeyed less.',
+      'No, and the second one settled that. Two rules, two projects, one gap and one null. Then the gap reversed on the next model. What survives is a result about the first rule on one model. What does not survive is any general claim that prohibitions get obeyed less.',
   },
   {
     question: 'Could a different rewrite have changed the answer?',
     answer:
-      'Yes, and it is still the soft spot. The second project was meant to close it by flipping who wrote which side, but a result of nothing cannot tell you whether the first result came from direction or from my sentence being clearer. That question is open. Closing it needs a project whose own prohibition is strong and whose positive version is written by someone who is not me.',
+      'Updated December 2026. In August this was the soft spot: maybe my sentence was just clearer than the maintainer’s. The re-run answers part of it. The same two sentences gave opposite results on the next model, so clarity alone cannot explain the first result. What decided it was which sentence named the mistake the model was making.',
   },
   {
     question: 'So should you delete the word never?',
     answer:
-      'Not quite, and the reason is the interesting part. The reasoning attached to this rule, the bit explaining why stacked comments are bad, is written around the thing that goes wrong. That is how explanations work. It sits in both versions. For any rule that comes with a reason, a fully forwards version might not be buildable at all, which makes 3.4x a floor rather than a ceiling.',
+      'Not quite, and the reason is the interesting part. The reasoning attached to this rule, the bit explaining why stacked comments are bad, is written around the thing that goes wrong. That is how explanations work. It sits in both versions. For any rule that comes with a reason, a fully forwards version might not be buildable at all. In August I called 3.4x a floor for that reason. On Sonnet 5.5 the gap reversed, so treat it as a result about one model.',
   },
   {
     question: 'Why not let a model judge the violations?',

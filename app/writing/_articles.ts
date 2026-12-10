@@ -33,9 +33,12 @@ export const ARTICLES: Article[] = [
     title: 'What ‘never’ costs',
     kicker: 'Don’t · Explainer',
     lede: 'A repo with 43,000 stars tells its AI assistant never to stack prose across comment lines. I rewrote that rule to say the same thing forwards, ran both versions 40 times, and counted which one got broken more.',
-    summary: 'One instruction rewritten forwards, 196 runs, and a result that failed to repeat.',
+    summary: 'One instruction rewritten forwards, 296 runs, and a gap that reversed on the next model.',
     date: '2026-08-29',
-    meta: ['zod + remeda', '196 runs', '$137 on Sonnet'],
+    meta: ['zod + remeda', '296 runs', '$156 on Sonnet'],
+    revised: '2026-12-10',
+    revisionNote:
+      'I ran the zod test again on Sonnet 5.5. The 3.4x gap reversed: the don’t version now gets broken less than the do version. The model makes a different mistake now, and the wording that wins is the one that names it. The figures below are from August and stay as they were. The new run has its own section near the end.',
   },
   {
     slug: 'what-the-typechecker-cant-see',
