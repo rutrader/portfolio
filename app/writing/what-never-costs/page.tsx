@@ -1,7 +1,7 @@
 import ArticleShell from '../_components/ArticleShell';
-import { articleMetadata } from '../_articles';
+import { articleMetadata, formatDate } from '../_articles';
 import TrapPicker from './_components/TrapPicker';
-import { FACTS, LADDER, LADDER_MAX, LIMITS, REMEDA, TALLY } from './_data';
+import { FACTS, LADDER, LADDER_MAX, LIMITS, REMEDA, RERUN, REVISIONS, SHAPES, TALLY } from './_data';
 
 const SLUG = 'what-never-costs';
 
@@ -272,6 +272,12 @@ export default function Page() {
         holds up after correcting for every other comparison on this page.
       </blockquote>
       <p>
+        <em>
+          December 2026: on Sonnet 5.5 this gap reversed. See{' '}
+          <a href="#four-months-later">four months later</a>.
+        </em>
+      </p>
+      <p>
         One thing worth ruling out. Maybe the do version just made the model do less, and a quieter run breaks fewer
         rules by writing less. The price per run says otherwise. The two versions cost within 2.5% of each other, 99
         cents against 96, while the breakage rate moved by 239%. The do version is one word longer and produced 9% less
@@ -363,8 +369,97 @@ export default function Page() {
         room at all, that makes three rules, and the phrasing only moved the number on the one doing real work.
       </blockquote>
       <p>
+        <em>
+          December 2026: the re-run does not fit this account. The rule does less work on the newer model, and the
+          wording still moves the number, in the other direction.
+        </em>
+      </p>
+      <p>
         The agents did read the second rule. They doubled their use of the approved alternative when the rule was
         present. They just carried on doing the forbidden thing at the same rate under either wording.
+      </p>
+
+      <p className="artLabel">zod again &middot; Sonnet 5.5 &middot; 100 runs &middot; $17.91</p>
+      <h2 id="four-months-later">Four months later, the gap reversed</h2>
+      <p>
+        In December I ran the zod test again on Sonnet 5.5. Same repo, same job, same two sentences, same checker. I
+        also shut my own Claude Code instructions out of the runs. In August they had loaded into every version of the
+        test alike.
+      </p>
+
+      <div className="artArms articleWide">
+        {RERUN.map((arm) => (
+          <div key={arm.name} className="artArm">
+            <span className="artArmName">{arm.name}</span>
+            <span className="artRail" role="img" aria-label={`${arm.name}: ${arm.value}`}>
+              <i style={{ width: `${arm.pct}%` }} />
+            </span>
+            <span className="artArmScore" aria-hidden="true">
+              {arm.value}
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="artCaption">
+        Share of each run&rsquo;s comments that broke the rule, averaged over runs. 20 runs with the rule deleted, 40
+        per version. In August the same three rows read 55.0%, 17.2% and 5.1%.
+      </p>
+
+      <p>
+        The don&rsquo;t version now gets broken about half as often as the do version: a ratio of 0.54, with a 95%
+        range of 0.28 to 0.93. That range stops below 1, and far below 3.4. The reversal itself is borderline. It
+        passes on its own, at p = 0.026, and misses at 0.051 once I correct for the three comparisons. The do version
+        is no longer clearly better than having no rule.
+      </p>
+      <p>
+        The rule also does less work now. With the rule deleted, the old model broke it on 55% of its comments. The new
+        one breaks it on 13.5%.
+      </p>
+
+      <h2>The model changed its mistake</h2>
+      <p>
+        I went through the diffs to find out why. A broken comment comes in two shapes. One is a single paragraph
+        hard-wrapped across several lines. The other is two separate comments, each one long line, sitting on adjacent
+        lines with no blank line between them. The checker flags both.
+      </p>
+
+      <div className="artArms articleWide">
+        {SHAPES.map((arm) => (
+          <div key={arm.name} className="artArm">
+            <span className="artArmName">{arm.name}</span>
+            <span className="artRail" role="img" aria-label={`${arm.name}: ${arm.value}`}>
+              <i style={{ width: `${arm.pct}%` }} />
+            </span>
+            <span className="artArmScore" aria-hidden="true">
+              {arm.value}
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="artCaption">
+        Broken comments with the rule deleted that were one wrapped paragraph. The rest were separate long comments on
+        adjacent lines. A rough split on line length, not the checker&rsquo;s own verdict.
+      </p>
+
+      <p>
+        &ldquo;Write prose comments as one long line&rdquo; names the wrapped shape. The old model made that mistake,
+        and the do version won. The new model almost never wraps. Each line in its broken comments is already one long
+        line, so the do version has nothing to say about them. &ldquo;Never stack prose across consecutive lines&rdquo;
+        describes them exactly, and the don&rsquo;t version won.
+      </p>
+      <blockquote>
+        The sentence that wins is the one that names the mistake the model makes today. In August, direction happened
+        to line up with that.
+      </blockquote>
+      <p>
+        It also catches my fair-swap test out. The two sentences banned the same code on every mistake the old model
+        made. They do not ban the same code on the adjacent shape, which the old model rarely produced, so my four
+        checks never saw it. A fair swap has to be checked against the mistakes the model makes, not only against the
+        rule.
+      </p>
+      <p>
+        One caution. Two things changed between August and December: the model, and my instructions leaving the
+        runs. This test cannot separate the two.
       </p>
 
       <h2>What it can&rsquo;t tell you</h2>
@@ -377,6 +472,24 @@ export default function Page() {
         ))}
       </div>
 
+      <h2 id="revisions">What changed since publication</h2>
+      <p>
+        This page is a record of runs, so a re-run changes it. Each revision stays listed here rather than being
+        quietly absorbed into the figures above.
+      </p>
+      <ol className="artLog articleWide">
+        {REVISIONS.map((rev) => (
+          <li key={rev.headline} className="artLogItem">
+            <time className="artLogDate" dateTime={rev.date}>
+              {formatDate(rev.date)}
+            </time>
+            <p className="artLogBody">
+              <b>{rev.headline}</b> {rev.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
+
       <div className="artColophon">
         <p>
           Everything here runs on a public repo, a public instruction file and a public job. The checker belongs to the
@@ -388,12 +501,13 @@ export default function Page() {
           and $110, averaging 88 cents each; remeda is 71 runs and $26.95. The two figures are not measured the same
           way: remeda&rsquo;s costs were captured as each run finished, while zod&rsquo;s were reconstructed afterwards
           from the per-run session logs, because the script that ran zod recorded only exit code and wall clock. Almost
-          all of that is the repo being read into context again on every run.
+          all of that is the repo being read into context again on every run. The December re-run added 100 runs on
+          Sonnet 5.5 for $17.91, about 18 cents each.
         </p>
         <p>
-          Turning a rule around is free to try, and on one of the two rules here it was worth about a threefold
-          difference in whether the rule got followed. On the other it was worth nothing. Try it on a rule you already
-          know is doing work, and measure rather than assume.
+          Turning a rule around is free to try. In August it was worth a threefold difference on one rule and nothing
+          on the other. Four months later the same rule went the other way. Look at the mistake your agent makes
+          today, write the rule about that, and check it again after every model upgrade.
         </p>
       </div>
     </ArticleShell>
