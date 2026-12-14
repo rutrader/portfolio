@@ -9,6 +9,7 @@ import {
   LINKEDIN_POSTS,
   LINK_SECTIONS,
   PROJECTS,
+  SHIPPED_APPS,
   SKILL_GROUPS,
 } from './_home/homeData';
 import type { Link as LinkType, Writing } from '@/types';
@@ -162,6 +163,7 @@ export default function Home() {
                 const tags = (
                   <span className="homeRowRail">
                     <span className="homeRowTags">
+                      {project.status && <span className="homeRowStatus">{project.status}</span>}
                       {project.stacks.slice(0, 2).map((tag) => (
                         <span key={tag} className="homeRowTag">
                           {tag}
@@ -196,7 +198,11 @@ export default function Home() {
                 }
 
                 return (
-                  <ExternalLink key={project.title} href={project.link} className="homeRow">
+                  <ExternalLink
+                    key={project.title}
+                    href={project.link}
+                    className={project.status ? 'homeRow homeRow--pending' : 'homeRow'}
+                  >
                     <span className="homeRowMarker" aria-hidden="true" />
                     <span className="homeRowBody">
                       <span className="homeRowTitle">{project.title}</span>
@@ -209,6 +215,26 @@ export default function Home() {
                   </ExternalLink>
                 );
               })}
+            </div>
+
+            <div className="homeSubList">
+              <h3 className="homeSubLabel">Also shipped &middot; iOS games</h3>
+              <ul>
+                {SHIPPED_APPS.map((app) => (
+                  <li key={app.href}>
+                    <ExternalLink href={app.href} className="homeSubLink" ariaLabel={`${app.title} — ${app.kind}`}>
+                      <span className="homeSubBody">
+                        <span className="homeSubTitle">{app.title}</span>
+                        <span className="homeSubDesc">{app.description}</span>
+                      </span>
+                      <span className="homeSubMeta" aria-hidden="true">
+                        {app.kind}
+                        <ArrowUpRight className="homeRowIcon" size={14} />
+                      </span>
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 

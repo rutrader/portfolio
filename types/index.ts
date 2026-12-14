@@ -6,6 +6,18 @@ export interface Project {
   /** More than one place to open it. The row then carries a link line instead of being one link. */
   links?: Link[];
   highlights: string[];
+  /** Shown as an accent pill in the rail, e.g. "In review". Drop it once the project is live. */
+  status?: string;
+}
+
+/** A smaller app listed on one line under the project rows. */
+export interface ShippedApp {
+  title: string;
+  /** One short line. */
+  description: string;
+  href: string;
+  /** What it is, in the mono meta slot: "iOS game". */
+  kind: string;
 }
 
 export interface Skill {
