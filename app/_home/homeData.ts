@@ -1,13 +1,22 @@
-import type { Project, SkillGroup, Hobby, Writing, LinkSection } from '@/types';
+import type { Project, ShippedApp, SkillGroup, Hobby, Writing, LinkSection } from '@/types';
 import { ARTICLE_WRITINGS } from '@/app/writing/_articles';
 
 // Newest first.
 export const PROJECTS: Project[] = [
   {
+    title: 'See Agent',
+    description:
+      'A departure board for your Mac. Your Claude Code agents are trains, and a station voice calls you only when one needs you.',
+    stacks: ['Swift', 'macOS'],
+    link: 'https://see-agent-site.vercel.app/',
+    highlights: ['AI agents', 'Own product'],
+    status: 'In review',
+  },
+  {
     title: 'The Delisted',
     description:
       'Dead companies, filed as cold cases by a fictional investigating officer. Each one is a police-style report over a detective’s desk you can explore.',
-    stacks: ['Next.js', 'Remotion'],
+    stacks: ['Next.js', 'ElevenLabs'],
     link: 'https://thedelisted.com/',
     highlights: ['Side project'],
   },
@@ -30,6 +39,23 @@ export const PROJECTS: Project[] = [
       { label: 'App Store', href: 'https://apps.apple.com/cz/app/czechonomics/id1669200005' },
     ],
     highlights: ['Data-heavy UI', 'Web and iOS', 'Side project'],
+  },
+];
+
+// Smaller apps, one line each under the project rows. Newest first.
+// Keep it to about five; past that, drop the oldest or give projects a page.
+export const SHIPPED_APPS: ShippedApp[] = [
+  {
+    title: 'Wreckage Arena',
+    description: 'A tank arena where every kill builds a wall',
+    href: 'https://apps.apple.com/cz/app/wreckage-arena/id6842689803',
+    kind: 'iOS game',
+  },
+  {
+    title: 'Undermine',
+    description: 'Dig miners out of the sand before the water rises',
+    href: 'https://apps.apple.com/cz/app/undermine-dig-rescue/id6840731977',
+    kind: 'iOS game',
   },
 ];
 
